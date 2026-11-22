@@ -12,14 +12,24 @@ import AnyCodable
 
 public struct OrderInvoiceAdd: Codable, JSONEncodable, Hashable {
 
-    /** Defines the order the document is uploaded for */
+    /** Defines the order to invoice */
     public var orderId: String?
-    /** Defines the shipment of the order the document is for. Required when the order was shipped in several shipments */
-    public var shipmentId: String?
     /** Defines the store of the order. The store of the order is taken when not specified */
     public var storeId: String?
+    /** Defines the items of the order to invoice and their quantities. Everything not invoiced yet is invoiced when not specified */
+    public var items: [OrderInvoiceAddItemsInner]?
+    /** Defines the comment of the invoice */
+    public var comment: String?
+    /** Send the invoice to the customer by email */
+    public var sendNotifications: Bool? = false
+    /** Defines whether the invoice captures the payment online, through the payment method, when the method supports it. The payment is captured offline when false */
+    public var isOnline: Bool? = true
+    /** Defines the order status that creates the invoice. Only a status that creates an invoice is accepted. The status of an accepted payment is taken when not specified */
+    public var orderStatus: String?
+    /** Defines the shipment of the order the document is for. Required when the order was shipped in several shipments */
+    public var shipmentId: String?
     /** Defines the number of the invoice or credit note as printed on the document */
-    public var number: String
+    public var number: String?
     /** Defines whether the document is an invoice or a credit note for a refund or return */
     public var documentType: String? = "invoice"
     /** Defines the refund or return transaction the credit note is issued for. Required when document_type is credit_note */
@@ -35,10 +45,15 @@ public struct OrderInvoiceAdd: Codable, JSONEncodable, Hashable {
     /** A unique identifier associated with a specific request. Repeated requests with the same <strong>idempotency_key</strong> return a cached response without re-executing the business logic. <strong>Please note that the cache lifetime is 15 minutes.</strong> */
     public var idempotencyKey: String?
 
-    public init(orderId: String? = nil, shipmentId: String? = nil, storeId: String? = nil, number: String, documentType: String? = "invoice", transactionId: String? = nil, totalPrice: Double? = nil, taxPrice: Double? = nil, url: String? = nil, content: String? = nil, idempotencyKey: String? = nil) {
+    public init(orderId: String? = nil, storeId: String? = nil, items: [OrderInvoiceAddItemsInner]? = nil, comment: String? = nil, sendNotifications: Bool? = false, isOnline: Bool? = true, orderStatus: String? = nil, shipmentId: String? = nil, number: String? = nil, documentType: String? = "invoice", transactionId: String? = nil, totalPrice: Double? = nil, taxPrice: Double? = nil, url: String? = nil, content: String? = nil, idempotencyKey: String? = nil) {
         self.orderId = orderId
-        self.shipmentId = shipmentId
         self.storeId = storeId
+        self.items = items
+        self.comment = comment
+        self.sendNotifications = sendNotifications
+        self.isOnline = isOnline
+        self.orderStatus = orderStatus
+        self.shipmentId = shipmentId
         self.number = number
         self.documentType = documentType
         self.transactionId = transactionId
@@ -51,8 +66,13 @@ public struct OrderInvoiceAdd: Codable, JSONEncodable, Hashable {
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case orderId = "order_id"
-        case shipmentId = "shipment_id"
         case storeId = "store_id"
+        case items
+        case comment
+        case sendNotifications = "send_notifications"
+        case isOnline = "is_online"
+        case orderStatus = "order_status"
+        case shipmentId = "shipment_id"
         case number
         case documentType = "document_type"
         case transactionId = "transaction_id"
@@ -68,9 +88,14 @@ public struct OrderInvoiceAdd: Codable, JSONEncodable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(orderId, forKey: .orderId)
-        try container.encodeIfPresent(shipmentId, forKey: .shipmentId)
         try container.encodeIfPresent(storeId, forKey: .storeId)
-        try container.encode(number, forKey: .number)
+        try container.encodeIfPresent(items, forKey: .items)
+        try container.encodeIfPresent(comment, forKey: .comment)
+        try container.encodeIfPresent(sendNotifications, forKey: .sendNotifications)
+        try container.encodeIfPresent(isOnline, forKey: .isOnline)
+        try container.encodeIfPresent(orderStatus, forKey: .orderStatus)
+        try container.encodeIfPresent(shipmentId, forKey: .shipmentId)
+        try container.encodeIfPresent(number, forKey: .number)
         try container.encodeIfPresent(documentType, forKey: .documentType)
         try container.encodeIfPresent(transactionId, forKey: .transactionId)
         try container.encodeIfPresent(totalPrice, forKey: .totalPrice)

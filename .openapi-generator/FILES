@@ -241,6 +241,7 @@ OpenAPIClient/Classes/OpenAPIs/Models/OrderCalculateTax.swift
 OpenAPIClient/Classes/OpenAPIs/Models/OrderInfo200Response.swift
 OpenAPIClient/Classes/OpenAPIs/Models/OrderInvoice.swift
 OpenAPIClient/Classes/OpenAPIs/Models/OrderInvoiceAdd.swift
+OpenAPIClient/Classes/OpenAPIs/Models/OrderInvoiceAddItemsInner.swift
 OpenAPIClient/Classes/OpenAPIs/Models/OrderInvoiceComment.swift
 OpenAPIClient/Classes/OpenAPIs/Models/OrderInvoiceItem.swift
 OpenAPIClient/Classes/OpenAPIs/Models/OrderInvoiceTotals.swift
@@ -719,6 +720,7 @@ docs/OrderCalculateTax.md
 docs/OrderInfo200Response.md
 docs/OrderInvoice.md
 docs/OrderInvoiceAdd.md
+docs/OrderInvoiceAddItemsInner.md
 docs/OrderInvoiceComment.md
 docs/OrderInvoiceItem.md
 docs/OrderInvoiceTotals.md

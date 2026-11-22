@@ -474,14 +474,14 @@ Name | Type | Description  | Notes
 
 order.invoice.add
 
-Upload a PDF invoice or credit note of the order to the store. The store checks the document after the upload, so a successful response means it was received, not accepted. Use the returned id to find the result of the check in the store.
+Add an invoice to the order. Depending on the platform, the store either creates the invoice itself from the items of the order and numbers it, or takes the PDF invoice or credit note the client made. What the method does on a platform and the parameters the platform takes are given in the description of the method for that platform.
 
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import OpenAPIClient
 
-let orderInvoiceAdd = OrderInvoiceAdd(orderId: "orderId_example", shipmentId: "shipmentId_example", storeId: "storeId_example", number: "number_example", documentType: "documentType_example", transactionId: "transactionId_example", totalPrice: 123, taxPrice: 123, url: "url_example", content: "content_example", idempotencyKey: "idempotencyKey_example") // OrderInvoiceAdd | 
+let orderInvoiceAdd = OrderInvoiceAdd(orderId: "orderId_example", storeId: "storeId_example", items: [OrderInvoiceAdd_items_inner(orderProductId: "orderProductId_example", quantity: 123)], comment: "comment_example", sendNotifications: true, isOnline: false, orderStatus: "orderStatus_example", shipmentId: "shipmentId_example", number: "number_example", documentType: "documentType_example", transactionId: "transactionId_example", totalPrice: 123, taxPrice: 123, url: "url_example", content: "content_example", idempotencyKey: "idempotencyKey_example") // OrderInvoiceAdd | 
 
 // order.invoice.add
 OrderAPI.orderInvoiceAdd(orderInvoiceAdd: orderInvoiceAdd) { (response, error) in
