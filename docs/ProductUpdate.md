@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **fixedCostShippingPrice** | **Double** | Specifies product&#39;s fixed cost shipping price | [optional] 
 **retailPrice** | **Double** | Defines new product&#39;s retail price | [optional] 
 **tierPrices** | [ProductAddTierPricesInner] | Defines product&#39;s tier prices | [optional] 
+**advancedPrices** | [ProductAddAdvancedPricesInner] | Defines product&#39;s advanced prices | [optional] 
 **reservePrice** | **Double** | Defines reserve price value | [optional] 
 **buyitnowPrice** | **Double** | Defines buy it now value | [optional] 
 **taxable** | **Bool** | Specifies whether a tax is charged | [optional] 
@@ -103,6 +104,10 @@ Name | Type | Description | Notes
 **manufacturerIds** | **String** | A comma-separated list of manufacturer IDs. Retrieve the IDs from the cart.info method. | [optional] 
 **responsiblePersonIds** | **String** | A comma-separated list of responsible person IDs. Retrieve the IDs from the cart.info method. | [optional] 
 **economicOperatorId** | **String** | The ID of the economic operator (the manufacturer, importer or another party responsible for the product in the EU) to link to the offer: the &#x60;id&#x60; field of an item in additional_fields.economic_operators, which the cart.info method returns when called with api_version 1.1 or higher and additional_fields in params. If omitted, the economic operator linked to the offer is not changed. If the passed economic operator does not have the VALID status, it is linked anyway and the response contains a warning. | [optional] 
+**gpsrManufacturerType** | **String** | Who the manufacturer of the product is under the EU General Product Safety Regulation (GPSR): &lt;code&gt;seller&lt;/code&gt; - the shop itself, &lt;code&gt;economic_operator&lt;/code&gt; - the economic operator passed in manufacturer_ids. When manufacturer_ids is passed without this parameter, economic_operator is set. | [optional] 
+**gpsrResponsiblePersonType** | **String** | Who the EU responsible person for the product is under the EU General Product Safety Regulation (GPSR): &lt;code&gt;seller&lt;/code&gt; - the shop itself, only for a shop with its legal address in the EU, &lt;code&gt;economic_operator&lt;/code&gt; - the economic operator passed in responsible_person_ids. When responsible_person_ids is passed without this parameter, economic_operator is set. | [optional] 
+**gpsrSerialNumber** | **String** | The serial number, batch number or lot identifier that traces the product under the EU General Product Safety Regulation (GPSR), up to 255 characters. | [optional] 
+**gpsrSafetyWarnings** | **String** | Safety warnings and safety information of the product under the EU General Product Safety Regulation (GPSR), shown to buyers on the product page, up to 102,400 characters. | [optional] 
 **idempotencyKey** | **String** | A unique identifier associated with a specific request. Repeated requests with the same &lt;strong&gt;idempotency_key&lt;/strong&gt; return a cached response without re-executing the business logic. &lt;strong&gt;Please note that the cache lifetime is 15 minutes.&lt;/strong&gt; | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

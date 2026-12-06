@@ -67,6 +67,8 @@ public struct ProductAdd: Codable, JSONEncodable, Hashable {
     public var fixedCostShippingPrice: Double?
     /** Defines product's tier prices */
     public var tierPrices: [ProductAddTierPricesInner]?
+    /** Defines product's advanced prices */
+    public var advancedPrices: [ProductAddAdvancedPricesInner]?
     /** Defines product's group prices */
     public var groupPrices: [ProductAddGroupPricesInner]?
     /** Defines buy it now value */
@@ -262,10 +264,18 @@ public struct ProductAdd: Codable, JSONEncodable, Hashable {
     public var manufacturerIds: String?
     /** A comma-separated list of responsible person IDs. Retrieve the IDs from the cart.info method. */
     public var responsiblePersonIds: String?
+    /** Who the manufacturer of the product is under the EU General Product Safety Regulation (GPSR): <code>seller</code> - the shop itself, <code>economic_operator</code> - the economic operator passed in manufacturer_ids. When manufacturer_ids is passed without this parameter, economic_operator is set. */
+    public var gpsrManufacturerType: String?
+    /** Who the EU responsible person for the product is under the EU General Product Safety Regulation (GPSR): <code>seller</code> - the shop itself, only for a shop with its legal address in the EU, <code>economic_operator</code> - the economic operator passed in responsible_person_ids. When responsible_person_ids is passed without this parameter, economic_operator is set. */
+    public var gpsrResponsiblePersonType: String?
+    /** The serial number, batch number or lot identifier that traces the product under the EU General Product Safety Regulation (GPSR), up to 255 characters. */
+    public var gpsrSerialNumber: String?
+    /** Safety warnings and safety information of the product under the EU General Product Safety Regulation (GPSR), shown to buyers on the product page, up to 102,400 characters. */
+    public var gpsrSafetyWarnings: String?
     /** A unique identifier associated with a specific request. Repeated requests with the same <strong>idempotency_key</strong> return a cached response without re-executing the business logic. <strong>Please note that the cache lifetime is 15 minutes.</strong> */
     public var idempotencyKey: String?
 
-    public init(name: String, model: String, description: String, price: Double, sku: String? = nil, shortDescription: String? = nil, type: String? = "simple", status: String? = nil, visible: String? = nil, categoryId: String? = nil, categoriesIds: String? = nil, productClass: String? = nil, productType: String? = nil, isVirtual: Bool? = false, downloadable: Bool? = false, isSupply: Bool? = true, availableForView: Bool? = true, availableForSale: Bool? = true, storeId: String? = nil, storesIds: String? = nil, langId: String? = nil, oldPrice: Double? = nil, specialPrice: Double? = nil, wholesalePrice: Double? = nil, costPrice: Double? = nil, fixedCostShippingPrice: Double? = nil, tierPrices: [ProductAddTierPricesInner]? = nil, groupPrices: [ProductAddGroupPricesInner]? = nil, buyitnowPrice: Double? = nil, reservePrice: Double? = nil, measureUnit: String? = nil, unitPrice: Double? = nil, pricesIncTax: Bool? = false, retailPrice: Double? = nil, quantity: Double? = 0, inStock: Bool? = nil, manageStock: Bool? = nil, warehouseId: String? = nil, backorderStatus: String? = nil, minOrderQuantity: Double? = nil, maxOrderQuantity: Double? = nil, lowStockThreshold: Double? = nil, weight: Double? = 0, weightUnit: String? = nil, width: Double? = nil, height: Double? = nil, length: Double? = nil, dimensionsUnit: String? = nil, barcode: String? = nil, upc: String? = nil, ean: String? = nil, isbn: String? = nil, gtin: String? = nil, mpn: String? = nil, asin: String? = nil, productReference: String? = nil, externalProductLink: String? = nil, harmonizedSystemCode: String? = nil, countryOfOrigin: String? = nil, manufacturer: String? = nil, manufacturerId: String? = nil, manufacturerInfo: ProductAddManufacturerInfo? = nil, brandName: String? = nil, imageUrl: String? = nil, imageName: String? = nil, additionalImageUrls: [String]? = nil, files: [ProductAddFilesInner]? = nil, sizeChart: ProductAddSizeChart? = nil, relatedProductsIds: String? = nil, upSellProductsIds: String? = nil, crossSellProductsIds: String? = nil, attributeSetName: String? = "Default", attributeName: String? = nil, searchKeywords: String? = nil, tags: String? = nil, materials: [String]? = nil, certifications: [ProductAddCertificationsInner]? = nil, specifics: [ProductAddSpecificsInner]? = nil, availFrom: String? = nil, spriceCreate: String? = nil, spriceModified: String? = nil, spriceExpire: String? = nil, createdAt: String? = nil, autoRenew: Bool? = false, whenMade: String? = "made_to_order", metaTitle: String? = nil, metaKeywords: String? = nil, metaDescription: String? = nil, url: String? = nil, seoUrl: String? = nil, taxClassId: String? = nil, taxable: Bool? = true, salesTax: ProductAddSalesTax? = nil, condition: String? = nil, conditionDescription: String? = nil, allowDisplayCondition: Bool? = nil, paymentMethods: [String]? = nil, paypalEmail: String? = nil, shippingTemplateId: Int? = 0, processingProfileId: Int? = nil, shippingDetails: [ProductAddShippingDetailsInner]? = nil, isFreeShipping: Bool? = nil, deliveryCode: String? = nil, deliveryType: String? = nil, deliveryTime: Int? = nil, deliveryOptionIds: String? = nil, packageDetails: ProductAddPackageDetails? = nil, logisticInfo: [ProductAddLogisticInfoInner]? = nil, listingDuration: String? = nil, listingType: String? = "FixedPrice", categoryType: String? = nil, returnAccepted: Bool? = nil, sellerProfiles: ProductAddSellerProfiles? = nil, auctionConfidentialityLevel: String? = nil, bestOffer: ProductAddBestOffer? = nil, productionPartnerIds: String? = nil, marketplaceItemProperties: String? = nil, economicOperatorId: String? = nil, clearCache: Bool? = true, viewedCount: Int? = 0, orderedCount: Int? = 0, vendorId: String? = nil, shopSectionId: Int? = nil, returnPolicyId: Int? = nil, personalizationDetails: ProductAddPersonalizationDetails? = nil, personalizationQuestions: [ProductAddPersonalizationQuestionsInner]? = nil, manufacturerIds: String? = nil, responsiblePersonIds: String? = nil, idempotencyKey: String? = nil) {
+    public init(name: String, model: String, description: String, price: Double, sku: String? = nil, shortDescription: String? = nil, type: String? = "simple", status: String? = nil, visible: String? = nil, categoryId: String? = nil, categoriesIds: String? = nil, productClass: String? = nil, productType: String? = nil, isVirtual: Bool? = false, downloadable: Bool? = false, isSupply: Bool? = true, availableForView: Bool? = true, availableForSale: Bool? = true, storeId: String? = nil, storesIds: String? = nil, langId: String? = nil, oldPrice: Double? = nil, specialPrice: Double? = nil, wholesalePrice: Double? = nil, costPrice: Double? = nil, fixedCostShippingPrice: Double? = nil, tierPrices: [ProductAddTierPricesInner]? = nil, advancedPrices: [ProductAddAdvancedPricesInner]? = nil, groupPrices: [ProductAddGroupPricesInner]? = nil, buyitnowPrice: Double? = nil, reservePrice: Double? = nil, measureUnit: String? = nil, unitPrice: Double? = nil, pricesIncTax: Bool? = false, retailPrice: Double? = nil, quantity: Double? = 0, inStock: Bool? = nil, manageStock: Bool? = nil, warehouseId: String? = nil, backorderStatus: String? = nil, minOrderQuantity: Double? = nil, maxOrderQuantity: Double? = nil, lowStockThreshold: Double? = nil, weight: Double? = 0, weightUnit: String? = nil, width: Double? = nil, height: Double? = nil, length: Double? = nil, dimensionsUnit: String? = nil, barcode: String? = nil, upc: String? = nil, ean: String? = nil, isbn: String? = nil, gtin: String? = nil, mpn: String? = nil, asin: String? = nil, productReference: String? = nil, externalProductLink: String? = nil, harmonizedSystemCode: String? = nil, countryOfOrigin: String? = nil, manufacturer: String? = nil, manufacturerId: String? = nil, manufacturerInfo: ProductAddManufacturerInfo? = nil, brandName: String? = nil, imageUrl: String? = nil, imageName: String? = nil, additionalImageUrls: [String]? = nil, files: [ProductAddFilesInner]? = nil, sizeChart: ProductAddSizeChart? = nil, relatedProductsIds: String? = nil, upSellProductsIds: String? = nil, crossSellProductsIds: String? = nil, attributeSetName: String? = "Default", attributeName: String? = nil, searchKeywords: String? = nil, tags: String? = nil, materials: [String]? = nil, certifications: [ProductAddCertificationsInner]? = nil, specifics: [ProductAddSpecificsInner]? = nil, availFrom: String? = nil, spriceCreate: String? = nil, spriceModified: String? = nil, spriceExpire: String? = nil, createdAt: String? = nil, autoRenew: Bool? = false, whenMade: String? = "made_to_order", metaTitle: String? = nil, metaKeywords: String? = nil, metaDescription: String? = nil, url: String? = nil, seoUrl: String? = nil, taxClassId: String? = nil, taxable: Bool? = true, salesTax: ProductAddSalesTax? = nil, condition: String? = nil, conditionDescription: String? = nil, allowDisplayCondition: Bool? = nil, paymentMethods: [String]? = nil, paypalEmail: String? = nil, shippingTemplateId: Int? = 0, processingProfileId: Int? = nil, shippingDetails: [ProductAddShippingDetailsInner]? = nil, isFreeShipping: Bool? = nil, deliveryCode: String? = nil, deliveryType: String? = nil, deliveryTime: Int? = nil, deliveryOptionIds: String? = nil, packageDetails: ProductAddPackageDetails? = nil, logisticInfo: [ProductAddLogisticInfoInner]? = nil, listingDuration: String? = nil, listingType: String? = "FixedPrice", categoryType: String? = nil, returnAccepted: Bool? = nil, sellerProfiles: ProductAddSellerProfiles? = nil, auctionConfidentialityLevel: String? = nil, bestOffer: ProductAddBestOffer? = nil, productionPartnerIds: String? = nil, marketplaceItemProperties: String? = nil, economicOperatorId: String? = nil, clearCache: Bool? = true, viewedCount: Int? = 0, orderedCount: Int? = 0, vendorId: String? = nil, shopSectionId: Int? = nil, returnPolicyId: Int? = nil, personalizationDetails: ProductAddPersonalizationDetails? = nil, personalizationQuestions: [ProductAddPersonalizationQuestionsInner]? = nil, manufacturerIds: String? = nil, responsiblePersonIds: String? = nil, gpsrManufacturerType: String? = nil, gpsrResponsiblePersonType: String? = nil, gpsrSerialNumber: String? = nil, gpsrSafetyWarnings: String? = nil, idempotencyKey: String? = nil) {
         self.name = name
         self.model = model
         self.description = description
@@ -293,6 +303,7 @@ public struct ProductAdd: Codable, JSONEncodable, Hashable {
         self.costPrice = costPrice
         self.fixedCostShippingPrice = fixedCostShippingPrice
         self.tierPrices = tierPrices
+        self.advancedPrices = advancedPrices
         self.groupPrices = groupPrices
         self.buyitnowPrice = buyitnowPrice
         self.reservePrice = reservePrice
@@ -394,6 +405,10 @@ public struct ProductAdd: Codable, JSONEncodable, Hashable {
         self.personalizationQuestions = personalizationQuestions
         self.manufacturerIds = manufacturerIds
         self.responsiblePersonIds = responsiblePersonIds
+        self.gpsrManufacturerType = gpsrManufacturerType
+        self.gpsrResponsiblePersonType = gpsrResponsiblePersonType
+        self.gpsrSerialNumber = gpsrSerialNumber
+        self.gpsrSafetyWarnings = gpsrSafetyWarnings
         self.idempotencyKey = idempotencyKey
     }
 
@@ -425,6 +440,7 @@ public struct ProductAdd: Codable, JSONEncodable, Hashable {
         case costPrice = "cost_price"
         case fixedCostShippingPrice = "fixed_cost_shipping_price"
         case tierPrices = "tier_prices"
+        case advancedPrices = "advanced_prices"
         case groupPrices = "group_prices"
         case buyitnowPrice = "buyitnow_price"
         case reservePrice = "reserve_price"
@@ -526,6 +542,10 @@ public struct ProductAdd: Codable, JSONEncodable, Hashable {
         case personalizationQuestions = "personalization_questions"
         case manufacturerIds = "manufacturer_ids"
         case responsiblePersonIds = "responsible_person_ids"
+        case gpsrManufacturerType = "gpsr_manufacturer_type"
+        case gpsrResponsiblePersonType = "gpsr_responsible_person_type"
+        case gpsrSerialNumber = "gpsr_serial_number"
+        case gpsrSafetyWarnings = "gpsr_safety_warnings"
         case idempotencyKey = "idempotency_key"
     }
 
@@ -560,6 +580,7 @@ public struct ProductAdd: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(costPrice, forKey: .costPrice)
         try container.encodeIfPresent(fixedCostShippingPrice, forKey: .fixedCostShippingPrice)
         try container.encodeIfPresent(tierPrices, forKey: .tierPrices)
+        try container.encodeIfPresent(advancedPrices, forKey: .advancedPrices)
         try container.encodeIfPresent(groupPrices, forKey: .groupPrices)
         try container.encodeIfPresent(buyitnowPrice, forKey: .buyitnowPrice)
         try container.encodeIfPresent(reservePrice, forKey: .reservePrice)
@@ -661,6 +682,10 @@ public struct ProductAdd: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(personalizationQuestions, forKey: .personalizationQuestions)
         try container.encodeIfPresent(manufacturerIds, forKey: .manufacturerIds)
         try container.encodeIfPresent(responsiblePersonIds, forKey: .responsiblePersonIds)
+        try container.encodeIfPresent(gpsrManufacturerType, forKey: .gpsrManufacturerType)
+        try container.encodeIfPresent(gpsrResponsiblePersonType, forKey: .gpsrResponsiblePersonType)
+        try container.encodeIfPresent(gpsrSerialNumber, forKey: .gpsrSerialNumber)
+        try container.encodeIfPresent(gpsrSafetyWarnings, forKey: .gpsrSafetyWarnings)
         try container.encodeIfPresent(idempotencyKey, forKey: .idempotencyKey)
     }
 }

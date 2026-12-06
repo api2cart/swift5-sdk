@@ -86,6 +86,8 @@ public struct ProductVariantUpdate: Codable, JSONEncodable, Hashable {
     public var spriceCreate: String?
     /** Defines the term of special price offer duration */
     public var spriceExpire: String?
+    /** Defines product's advanced prices */
+    public var advancedPrices: [ProductAddAdvancedPricesInner]?
     /** Unit for the price per unit. Must be in allowed list */
     public var measureUnit: String?
     /** Defines new product's unit price */
@@ -133,7 +135,7 @@ public struct ProductVariantUpdate: Codable, JSONEncodable, Hashable {
     /** A unique identifier associated with a specific request. Repeated requests with the same <strong>idempotency_key</strong> return a cached response without re-executing the business logic. <strong>Please note that the cache lifetime is 15 minutes.</strong> */
     public var idempotencyKey: String?
 
-    public init(id: String? = nil, productId: String? = nil, storeId: String? = nil, langId: String? = nil, options: [ProductVariantUpdateOptionsInner]? = nil, name: String? = nil, description: String? = nil, shortDescription: String? = nil, model: String? = nil, sku: String? = nil, visible: String? = nil, status: String? = nil, backorderStatus: String? = nil, lowStockThreshold: Double? = nil, availableForSale: Bool? = true, avail: Bool? = true, isDefault: Bool? = nil, isFreeShipping: Bool? = nil, taxable: Bool? = nil, taxClassId: String? = nil, isVirtual: Bool? = false, manageStock: Bool? = nil, inStock: Bool? = nil, warehouseId: String? = nil, reserveQuantity: Double? = nil, quantity: Double? = nil, increaseQuantity: Double? = 0, reduceQuantity: Double? = 0, pricesIncTax: Bool? = false, price: Double? = nil, specialPrice: Double? = nil, retailPrice: Double? = nil, oldPrice: Double? = nil, costPrice: Double? = nil, fixedCostShippingPrice: Double? = nil, spriceCreate: String? = nil, spriceExpire: String? = nil, measureUnit: String? = nil, unitPrice: Double? = nil, weight: Double? = 0, barcode: String? = nil, width: Double? = nil, weightUnit: String? = nil, height: Double? = nil, length: Double? = nil, gtin: String? = nil, upc: String? = nil, mpn: String? = nil, ean: String? = nil, isbn: String? = nil, harmonizedSystemCode: String? = nil, countryOfOrigin: String? = nil, metaTitle: String? = nil, metaDescription: String? = nil, metaKeywords: String? = nil, manufacturer: String? = nil, reindex: Bool? = true, clearCache: Bool? = true, processingProfileId: Int? = nil, idempotencyKey: String? = nil) {
+    public init(id: String? = nil, productId: String? = nil, storeId: String? = nil, langId: String? = nil, options: [ProductVariantUpdateOptionsInner]? = nil, name: String? = nil, description: String? = nil, shortDescription: String? = nil, model: String? = nil, sku: String? = nil, visible: String? = nil, status: String? = nil, backorderStatus: String? = nil, lowStockThreshold: Double? = nil, availableForSale: Bool? = true, avail: Bool? = true, isDefault: Bool? = nil, isFreeShipping: Bool? = nil, taxable: Bool? = nil, taxClassId: String? = nil, isVirtual: Bool? = false, manageStock: Bool? = nil, inStock: Bool? = nil, warehouseId: String? = nil, reserveQuantity: Double? = nil, quantity: Double? = nil, increaseQuantity: Double? = 0, reduceQuantity: Double? = 0, pricesIncTax: Bool? = false, price: Double? = nil, specialPrice: Double? = nil, retailPrice: Double? = nil, oldPrice: Double? = nil, costPrice: Double? = nil, fixedCostShippingPrice: Double? = nil, spriceCreate: String? = nil, spriceExpire: String? = nil, advancedPrices: [ProductAddAdvancedPricesInner]? = nil, measureUnit: String? = nil, unitPrice: Double? = nil, weight: Double? = 0, barcode: String? = nil, width: Double? = nil, weightUnit: String? = nil, height: Double? = nil, length: Double? = nil, gtin: String? = nil, upc: String? = nil, mpn: String? = nil, ean: String? = nil, isbn: String? = nil, harmonizedSystemCode: String? = nil, countryOfOrigin: String? = nil, metaTitle: String? = nil, metaDescription: String? = nil, metaKeywords: String? = nil, manufacturer: String? = nil, reindex: Bool? = true, clearCache: Bool? = true, processingProfileId: Int? = nil, idempotencyKey: String? = nil) {
         self.id = id
         self.productId = productId
         self.storeId = storeId
@@ -171,6 +173,7 @@ public struct ProductVariantUpdate: Codable, JSONEncodable, Hashable {
         self.fixedCostShippingPrice = fixedCostShippingPrice
         self.spriceCreate = spriceCreate
         self.spriceExpire = spriceExpire
+        self.advancedPrices = advancedPrices
         self.measureUnit = measureUnit
         self.unitPrice = unitPrice
         self.weight = weight
@@ -234,6 +237,7 @@ public struct ProductVariantUpdate: Codable, JSONEncodable, Hashable {
         case fixedCostShippingPrice = "fixed_cost_shipping_price"
         case spriceCreate = "sprice_create"
         case spriceExpire = "sprice_expire"
+        case advancedPrices = "advanced_prices"
         case measureUnit = "measure_unit"
         case unitPrice = "unit_price"
         case weight
@@ -300,6 +304,7 @@ public struct ProductVariantUpdate: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(fixedCostShippingPrice, forKey: .fixedCostShippingPrice)
         try container.encodeIfPresent(spriceCreate, forKey: .spriceCreate)
         try container.encodeIfPresent(spriceExpire, forKey: .spriceExpire)
+        try container.encodeIfPresent(advancedPrices, forKey: .advancedPrices)
         try container.encodeIfPresent(measureUnit, forKey: .measureUnit)
         try container.encodeIfPresent(unitPrice, forKey: .unitPrice)
         try container.encodeIfPresent(weight, forKey: .weight)
