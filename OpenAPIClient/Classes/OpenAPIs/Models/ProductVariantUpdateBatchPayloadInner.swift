@@ -54,6 +54,8 @@ public struct ProductVariantUpdateBatchPayloadInner: Codable, JSONEncodable, Has
     public var isVirtual: Bool?
     public var downloadable: Bool?
     public var manageStock: Bool?
+    public var minOrderQuantity: Int?
+    public var maxOrderQuantity: Int?
     public var isFreeShipping: Bool?
     public var seoUrl: String?
     public var metaTitle: String?
@@ -72,7 +74,7 @@ public struct ProductVariantUpdateBatchPayloadInner: Codable, JSONEncodable, Has
     /** If an empty array is passed, all entries will be deleted when the 'nested_items_update_behaviour' parameter is set to 'replace'. */
     public var crossSellProductsIds: [String]?
 
-    public init(id: String, productId: String, name: String? = nil, description: String? = nil, shortDescription: String? = nil, sku: String? = nil, upc: String? = nil, mpn: String? = nil, gtin: String? = nil, isbn: String? = nil, status: String? = nil, price: Double? = nil, specialPrice: Double? = nil, costPrice: Double? = nil, retailPrice: Double? = nil, oldPrice: Double? = nil, advancedPrices: [ProductUpdateBatchPayloadInnerAdvancedPricesInner]? = nil, quantity: Double? = nil, reserveQuantity: Double? = nil, increaseQuantity: Double? = nil, reduceQuantity: Double? = nil, warehouseId: String? = nil, manufacturerId: String? = nil, weight: Double? = nil, height: Double? = nil, length: Double? = nil, width: Double? = nil, storeId: String? = nil, langId: String? = nil, taxClassId: String? = nil, backorderStatus: String? = nil, visible: String? = nil, isDefault: Bool? = nil, inStock: Bool? = nil, isVirtual: Bool? = nil, downloadable: Bool? = nil, manageStock: Bool? = nil, isFreeShipping: Bool? = nil, seoUrl: String? = nil, metaTitle: String? = nil, metaDescription: String? = nil, metaKeywords: [String]? = nil, categoriesIds: [String]? = nil, storesIds: [String]? = nil, images: [ProductAddBatchPayloadInnerImagesInner]? = nil, productImagesIds: [String]? = nil, relatedProductsIds: [String]? = nil, upSellProductsIds: [String]? = nil, crossSellProductsIds: [String]? = nil) {
+    public init(id: String, productId: String, name: String? = nil, description: String? = nil, shortDescription: String? = nil, sku: String? = nil, upc: String? = nil, mpn: String? = nil, gtin: String? = nil, isbn: String? = nil, status: String? = nil, price: Double? = nil, specialPrice: Double? = nil, costPrice: Double? = nil, retailPrice: Double? = nil, oldPrice: Double? = nil, advancedPrices: [ProductUpdateBatchPayloadInnerAdvancedPricesInner]? = nil, quantity: Double? = nil, reserveQuantity: Double? = nil, increaseQuantity: Double? = nil, reduceQuantity: Double? = nil, warehouseId: String? = nil, manufacturerId: String? = nil, weight: Double? = nil, height: Double? = nil, length: Double? = nil, width: Double? = nil, storeId: String? = nil, langId: String? = nil, taxClassId: String? = nil, backorderStatus: String? = nil, visible: String? = nil, isDefault: Bool? = nil, inStock: Bool? = nil, isVirtual: Bool? = nil, downloadable: Bool? = nil, manageStock: Bool? = nil, minOrderQuantity: Int? = nil, maxOrderQuantity: Int? = nil, isFreeShipping: Bool? = nil, seoUrl: String? = nil, metaTitle: String? = nil, metaDescription: String? = nil, metaKeywords: [String]? = nil, categoriesIds: [String]? = nil, storesIds: [String]? = nil, images: [ProductAddBatchPayloadInnerImagesInner]? = nil, productImagesIds: [String]? = nil, relatedProductsIds: [String]? = nil, upSellProductsIds: [String]? = nil, crossSellProductsIds: [String]? = nil) {
         self.id = id
         self.productId = productId
         self.name = name
@@ -110,6 +112,8 @@ public struct ProductVariantUpdateBatchPayloadInner: Codable, JSONEncodable, Has
         self.isVirtual = isVirtual
         self.downloadable = downloadable
         self.manageStock = manageStock
+        self.minOrderQuantity = minOrderQuantity
+        self.maxOrderQuantity = maxOrderQuantity
         self.isFreeShipping = isFreeShipping
         self.seoUrl = seoUrl
         self.metaTitle = metaTitle
@@ -162,6 +166,8 @@ public struct ProductVariantUpdateBatchPayloadInner: Codable, JSONEncodable, Has
         case isVirtual = "is_virtual"
         case downloadable
         case manageStock = "manage_stock"
+        case minOrderQuantity = "min_order_quantity"
+        case maxOrderQuantity = "max_order_quantity"
         case isFreeShipping = "is_free_shipping"
         case seoUrl = "seo_url"
         case metaTitle = "meta_title"
@@ -217,6 +223,8 @@ public struct ProductVariantUpdateBatchPayloadInner: Codable, JSONEncodable, Has
         try container.encodeIfPresent(isVirtual, forKey: .isVirtual)
         try container.encodeIfPresent(downloadable, forKey: .downloadable)
         try container.encodeIfPresent(manageStock, forKey: .manageStock)
+        try container.encodeIfPresent(minOrderQuantity, forKey: .minOrderQuantity)
+        try container.encodeIfPresent(maxOrderQuantity, forKey: .maxOrderQuantity)
         try container.encodeIfPresent(isFreeShipping, forKey: .isFreeShipping)
         try container.encodeIfPresent(seoUrl, forKey: .seoUrl)
         try container.encodeIfPresent(metaTitle, forKey: .metaTitle)

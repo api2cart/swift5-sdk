@@ -38,6 +38,8 @@ Name | Type | Description | Notes
 **dimensionsUnit** | **String** |  | [optional] 
 **weightUnit** | **String** |  | [optional] 
 **manageStock** | **Bool** |  | [optional] 
+**minOrderQuantity** | **Int** |  | [optional] 
+**maxOrderQuantity** | **Int** |  | [optional] 
 **inStock** | **Bool** |  | [optional] 
 **backorderStatus** | **String** |  | [optional] 
 **isFreeShipping** | **Bool** |  | [optional] 

@@ -40,6 +40,8 @@ Name | Type | Description | Notes
 **isVirtual** | **Bool** |  | [optional] 
 **downloadable** | **Bool** |  | [optional] 
 **manageStock** | **Bool** |  | [optional] 
+**minOrderQuantity** | **Int** |  | [optional] 
+**maxOrderQuantity** | **Int** |  | [optional] 
 **isFreeShipping** | **Bool** |  | [optional] 
 **seoUrl** | **String** |  | [optional] 
 **metaTitle** | **String** |  | [optional] 

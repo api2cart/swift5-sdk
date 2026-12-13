@@ -53,6 +53,8 @@ public struct ProductUpdateBatchPayloadInner: Codable, JSONEncodable, Hashable {
     public var dimensionsUnit: String?
     public var weightUnit: String?
     public var manageStock: Bool?
+    public var minOrderQuantity: Int?
+    public var maxOrderQuantity: Int?
     public var inStock: Bool?
     public var backorderStatus: String?
     public var isFreeShipping: Bool?
@@ -87,7 +89,7 @@ public struct ProductUpdateBatchPayloadInner: Codable, JSONEncodable, Hashable {
     public var searchKeywords: [String]?
     public var harmonizedSystemCode: String?
 
-    public init(id: String, name: String? = nil, description: String? = nil, shortDescription: String? = nil, sku: String? = nil, model: String? = nil, price: Double? = nil, specialPrice: Double? = nil, spriceCreate: String? = nil, spriceExpire: String? = nil, costPrice: Double? = nil, oldPrice: Double? = nil, fixedCostShippingPrice: Double? = nil, advancedPrices: [ProductUpdateBatchPayloadInnerAdvancedPricesInner]? = nil, quantity: Double? = nil, increaseQuantity: Double? = nil, reduceQuantity: Double? = nil, reserveQuantity: Double? = nil, storeId: String? = nil, langId: String? = nil, status: String? = nil, type: String? = nil, condition: String? = nil, conditionDescription: String? = nil, visible: String? = nil, availableForView: Bool? = nil, availableForSale: Bool? = nil, availFrom: String? = nil, weight: Double? = nil, length: Double? = nil, width: Double? = nil, height: Double? = nil, dimensionsUnit: String? = nil, weightUnit: String? = nil, manageStock: Bool? = nil, inStock: Bool? = nil, backorderStatus: String? = nil, isFreeShipping: Bool? = nil, isVirtual: Bool? = nil, taxable: Bool? = nil, downloadable: Bool? = nil, warehouseId: String? = nil, taxClassId: String? = nil, categoriesIds: [String]? = nil, metaTitle: String? = nil, metaDescription: String? = nil, metaKeywords: [String]? = nil, url: String? = nil, seoUrl: String? = nil, manufacturer: String? = nil, manufacturerId: String? = nil, mpn: String? = nil, gtin: String? = nil, upc: String? = nil, isbn: String? = nil, ean: String? = nil, barcode: String? = nil, images: [ProductUpdateBatchPayloadInnerImagesInner]? = nil, relatedProductsIds: [String]? = nil, upSellProductsIds: [String]? = nil, crossSellProductsIds: [String]? = nil, tags: [String]? = nil, searchKeywords: [String]? = nil, harmonizedSystemCode: String? = nil) {
+    public init(id: String, name: String? = nil, description: String? = nil, shortDescription: String? = nil, sku: String? = nil, model: String? = nil, price: Double? = nil, specialPrice: Double? = nil, spriceCreate: String? = nil, spriceExpire: String? = nil, costPrice: Double? = nil, oldPrice: Double? = nil, fixedCostShippingPrice: Double? = nil, advancedPrices: [ProductUpdateBatchPayloadInnerAdvancedPricesInner]? = nil, quantity: Double? = nil, increaseQuantity: Double? = nil, reduceQuantity: Double? = nil, reserveQuantity: Double? = nil, storeId: String? = nil, langId: String? = nil, status: String? = nil, type: String? = nil, condition: String? = nil, conditionDescription: String? = nil, visible: String? = nil, availableForView: Bool? = nil, availableForSale: Bool? = nil, availFrom: String? = nil, weight: Double? = nil, length: Double? = nil, width: Double? = nil, height: Double? = nil, dimensionsUnit: String? = nil, weightUnit: String? = nil, manageStock: Bool? = nil, minOrderQuantity: Int? = nil, maxOrderQuantity: Int? = nil, inStock: Bool? = nil, backorderStatus: String? = nil, isFreeShipping: Bool? = nil, isVirtual: Bool? = nil, taxable: Bool? = nil, downloadable: Bool? = nil, warehouseId: String? = nil, taxClassId: String? = nil, categoriesIds: [String]? = nil, metaTitle: String? = nil, metaDescription: String? = nil, metaKeywords: [String]? = nil, url: String? = nil, seoUrl: String? = nil, manufacturer: String? = nil, manufacturerId: String? = nil, mpn: String? = nil, gtin: String? = nil, upc: String? = nil, isbn: String? = nil, ean: String? = nil, barcode: String? = nil, images: [ProductUpdateBatchPayloadInnerImagesInner]? = nil, relatedProductsIds: [String]? = nil, upSellProductsIds: [String]? = nil, crossSellProductsIds: [String]? = nil, tags: [String]? = nil, searchKeywords: [String]? = nil, harmonizedSystemCode: String? = nil) {
         self.id = id
         self.name = name
         self.description = description
@@ -123,6 +125,8 @@ public struct ProductUpdateBatchPayloadInner: Codable, JSONEncodable, Hashable {
         self.dimensionsUnit = dimensionsUnit
         self.weightUnit = weightUnit
         self.manageStock = manageStock
+        self.minOrderQuantity = minOrderQuantity
+        self.maxOrderQuantity = maxOrderQuantity
         self.inStock = inStock
         self.backorderStatus = backorderStatus
         self.isFreeShipping = isFreeShipping
@@ -190,6 +194,8 @@ public struct ProductUpdateBatchPayloadInner: Codable, JSONEncodable, Hashable {
         case dimensionsUnit = "dimensions_unit"
         case weightUnit = "weight_unit"
         case manageStock = "manage_stock"
+        case minOrderQuantity = "min_order_quantity"
+        case maxOrderQuantity = "max_order_quantity"
         case inStock = "in_stock"
         case backorderStatus = "backorder_status"
         case isFreeShipping = "is_free_shipping"
@@ -260,6 +266,8 @@ public struct ProductUpdateBatchPayloadInner: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(dimensionsUnit, forKey: .dimensionsUnit)
         try container.encodeIfPresent(weightUnit, forKey: .weightUnit)
         try container.encodeIfPresent(manageStock, forKey: .manageStock)
+        try container.encodeIfPresent(minOrderQuantity, forKey: .minOrderQuantity)
+        try container.encodeIfPresent(maxOrderQuantity, forKey: .maxOrderQuantity)
         try container.encodeIfPresent(inStock, forKey: .inStock)
         try container.encodeIfPresent(backorderStatus, forKey: .backorderStatus)
         try container.encodeIfPresent(isFreeShipping, forKey: .isFreeShipping)

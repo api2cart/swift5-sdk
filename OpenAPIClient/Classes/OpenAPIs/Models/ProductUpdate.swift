@@ -12,7 +12,7 @@ import AnyCodable
 
 public struct ProductUpdate: Codable, JSONEncodable, Hashable {
 
-    public static let personalizationQuestionsRule = ArrayRule(minItems: 1, maxItems: 5, uniqueItems: false)
+    public static let personalizationQuestionsRule = ArrayRule(minItems: nil, maxItems: 5, uniqueItems: false)
     /** Defines product id that has to be updated */
     public var id: String?
     /** Defines product model that has to be updated */
@@ -31,7 +31,7 @@ public struct ProductUpdate: Codable, JSONEncodable, Hashable {
     public var price: Double?
     /** Defines product's old price */
     public var oldPrice: Double?
-    /** Defines new product's special price */
+    /** Defines new product's special price.<br/>On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price */
     public var specialPrice: Double?
     /** Defines the date of special price creation */
     public var spriceCreate: String?
@@ -199,8 +199,7 @@ public struct ProductUpdate: Codable, JSONEncodable, Hashable {
     public var specifics: [ProductAddSpecificsInner]?
     /** Add Shop Section Id */
     public var shopSectionId: Int?
-    public var personalizationDetails: ProductAddPersonalizationDetails?
-    /** Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable). Cannot be used together with <strong>personalization_details</strong>. */
+    /** Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, 1-120 chars, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable), add_on_price (number, nullable). add_on_price is the price the buyer pays for the answer, in the shop currency, within the limits Etsy sets for it; Etsy accepts it on optional text_input questions only and rounds it to the decimal places of the shop currency. question_id is the ID of a question the listing has: Etsy changes it when the question changes. product.add does not use question_id and returns an error when it is not a positive integer. In product.update a question without question_id, or with a question_id the listing no longer has, is matched with the question of the listing that has the same question_text and question_type, when the listing and the request each have only one such question, and otherwise with a question of the listing that has the same values in all the fields but question_id and add_on_price; a matched question passed without add_on_price keeps its price, and add_on_price null removes the price. An empty array in product.update turns off the personalization of the listing. */
     public var personalizationQuestions: [ProductAddPersonalizationQuestionsInner]?
     /** External product link */
     public var externalProductLink: String?
@@ -223,7 +222,7 @@ public struct ProductUpdate: Codable, JSONEncodable, Hashable {
     /** A unique identifier associated with a specific request. Repeated requests with the same <strong>idempotency_key</strong> return a cached response without re-executing the business logic. <strong>Please note that the cache lifetime is 15 minutes.</strong> */
     public var idempotencyKey: String?
 
-    public init(id: String? = nil, model: String? = nil, sku: String? = nil, name: String? = nil, description: String? = nil, shortDescription: String? = nil, pricesIncTax: Bool? = false, price: Double? = nil, oldPrice: Double? = nil, specialPrice: Double? = nil, spriceCreate: String? = nil, spriceExpire: String? = nil, costPrice: Double? = nil, fixedCostShippingPrice: Double? = nil, retailPrice: Double? = nil, tierPrices: [ProductAddTierPricesInner]? = nil, advancedPrices: [ProductAddAdvancedPricesInner]? = nil, reservePrice: Double? = nil, buyitnowPrice: Double? = nil, taxable: Bool? = nil, taxClassId: String? = nil, type: String? = nil, status: String? = nil, condition: String? = nil, visible: String? = nil, inStock: Bool? = nil, avail: Bool? = true, availFrom: String? = nil, productClass: String? = nil, brandName: String? = nil, availableForView: Bool? = nil, measureUnit: String? = nil, unitPrice: Double? = nil, storesIds: String? = nil, storeId: String? = nil, langId: String? = nil, quantity: Double? = nil, reserveQuantity: Double? = nil, manageStock: Bool? = nil, backorderStatus: String? = nil, increaseQuantity: Double? = nil, reduceQuantity: Double? = nil, lowStockThreshold: Double? = nil, minOrderQuantity: Double? = nil, maxOrderQuantity: Double? = nil, warehouseId: String? = nil, weight: Double? = nil, weightUnit: String? = nil, height: Double? = nil, length: Double? = nil, width: Double? = nil, dimensionsUnit: String? = nil, isVirtual: Bool? = false, isFreeShipping: Bool? = nil, gtin: String? = nil, upc: String? = nil, mpn: String? = nil, ean: String? = nil, isbn: String? = nil, barcode: String? = nil, manufacturer: String? = nil, manufacturerId: String? = nil, vendorId: String? = nil, categoriesIds: String? = nil, relatedProductsIds: String? = nil, upSellProductsIds: String? = nil, crossSellProductsIds: String? = nil, metaTitle: String? = nil, metaKeywords: String? = nil, metaDescription: String? = nil, seoUrl: String? = nil, searchKeywords: String? = nil, tags: String? = nil, deliveryCode: String? = nil, packageDetails: ProductAddPackageDetails? = nil, countryOfOrigin: String? = nil, harmonizedSystemCode: String? = nil, shippingTemplateId: Int? = 0, processingProfileId: Int? = nil, whenMade: String? = "made_to_order", isSupply: Bool? = true, downloadable: Bool? = false, materials: [String]? = nil, autoRenew: Bool? = false, onSale: Bool? = false, productionPartnerIds: String? = nil, manufacturerInfo: ProductAddManufacturerInfo? = nil, reportRequestId: String? = nil, disableReportCache: Bool? = false, reindex: Bool? = true, clearCache: Bool? = true, checkProcessStatus: Bool? = false, specifics: [ProductAddSpecificsInner]? = nil, shopSectionId: Int? = nil, personalizationDetails: ProductAddPersonalizationDetails? = nil, personalizationQuestions: [ProductAddPersonalizationQuestionsInner]? = nil, externalProductLink: String? = nil, marketplaceItemProperties: String? = nil, manufacturerIds: String? = nil, responsiblePersonIds: String? = nil, economicOperatorId: String? = nil, gpsrManufacturerType: String? = nil, gpsrResponsiblePersonType: String? = nil, gpsrSerialNumber: String? = nil, gpsrSafetyWarnings: String? = nil, idempotencyKey: String? = nil) {
+    public init(id: String? = nil, model: String? = nil, sku: String? = nil, name: String? = nil, description: String? = nil, shortDescription: String? = nil, pricesIncTax: Bool? = false, price: Double? = nil, oldPrice: Double? = nil, specialPrice: Double? = nil, spriceCreate: String? = nil, spriceExpire: String? = nil, costPrice: Double? = nil, fixedCostShippingPrice: Double? = nil, retailPrice: Double? = nil, tierPrices: [ProductAddTierPricesInner]? = nil, advancedPrices: [ProductAddAdvancedPricesInner]? = nil, reservePrice: Double? = nil, buyitnowPrice: Double? = nil, taxable: Bool? = nil, taxClassId: String? = nil, type: String? = nil, status: String? = nil, condition: String? = nil, visible: String? = nil, inStock: Bool? = nil, avail: Bool? = true, availFrom: String? = nil, productClass: String? = nil, brandName: String? = nil, availableForView: Bool? = nil, measureUnit: String? = nil, unitPrice: Double? = nil, storesIds: String? = nil, storeId: String? = nil, langId: String? = nil, quantity: Double? = nil, reserveQuantity: Double? = nil, manageStock: Bool? = nil, backorderStatus: String? = nil, increaseQuantity: Double? = nil, reduceQuantity: Double? = nil, lowStockThreshold: Double? = nil, minOrderQuantity: Double? = nil, maxOrderQuantity: Double? = nil, warehouseId: String? = nil, weight: Double? = nil, weightUnit: String? = nil, height: Double? = nil, length: Double? = nil, width: Double? = nil, dimensionsUnit: String? = nil, isVirtual: Bool? = false, isFreeShipping: Bool? = nil, gtin: String? = nil, upc: String? = nil, mpn: String? = nil, ean: String? = nil, isbn: String? = nil, barcode: String? = nil, manufacturer: String? = nil, manufacturerId: String? = nil, vendorId: String? = nil, categoriesIds: String? = nil, relatedProductsIds: String? = nil, upSellProductsIds: String? = nil, crossSellProductsIds: String? = nil, metaTitle: String? = nil, metaKeywords: String? = nil, metaDescription: String? = nil, seoUrl: String? = nil, searchKeywords: String? = nil, tags: String? = nil, deliveryCode: String? = nil, packageDetails: ProductAddPackageDetails? = nil, countryOfOrigin: String? = nil, harmonizedSystemCode: String? = nil, shippingTemplateId: Int? = 0, processingProfileId: Int? = nil, whenMade: String? = "made_to_order", isSupply: Bool? = true, downloadable: Bool? = false, materials: [String]? = nil, autoRenew: Bool? = false, onSale: Bool? = false, productionPartnerIds: String? = nil, manufacturerInfo: ProductAddManufacturerInfo? = nil, reportRequestId: String? = nil, disableReportCache: Bool? = false, reindex: Bool? = true, clearCache: Bool? = true, checkProcessStatus: Bool? = false, specifics: [ProductAddSpecificsInner]? = nil, shopSectionId: Int? = nil, personalizationQuestions: [ProductAddPersonalizationQuestionsInner]? = nil, externalProductLink: String? = nil, marketplaceItemProperties: String? = nil, manufacturerIds: String? = nil, responsiblePersonIds: String? = nil, economicOperatorId: String? = nil, gpsrManufacturerType: String? = nil, gpsrResponsiblePersonType: String? = nil, gpsrSerialNumber: String? = nil, gpsrSafetyWarnings: String? = nil, idempotencyKey: String? = nil) {
         self.id = id
         self.model = model
         self.sku = sku
@@ -318,7 +317,6 @@ public struct ProductUpdate: Codable, JSONEncodable, Hashable {
         self.checkProcessStatus = checkProcessStatus
         self.specifics = specifics
         self.shopSectionId = shopSectionId
-        self.personalizationDetails = personalizationDetails
         self.personalizationQuestions = personalizationQuestions
         self.externalProductLink = externalProductLink
         self.marketplaceItemProperties = marketplaceItemProperties
@@ -427,7 +425,6 @@ public struct ProductUpdate: Codable, JSONEncodable, Hashable {
         case checkProcessStatus = "check_process_status"
         case specifics
         case shopSectionId = "shop_section_id"
-        case personalizationDetails = "personalization_details"
         case personalizationQuestions = "personalization_questions"
         case externalProductLink = "external_product_link"
         case marketplaceItemProperties = "marketplace_item_properties"
@@ -539,7 +536,6 @@ public struct ProductUpdate: Codable, JSONEncodable, Hashable {
         try container.encodeIfPresent(checkProcessStatus, forKey: .checkProcessStatus)
         try container.encodeIfPresent(specifics, forKey: .specifics)
         try container.encodeIfPresent(shopSectionId, forKey: .shopSectionId)
-        try container.encodeIfPresent(personalizationDetails, forKey: .personalizationDetails)
         try container.encodeIfPresent(personalizationQuestions, forKey: .personalizationQuestions)
         try container.encodeIfPresent(externalProductLink, forKey: .externalProductLink)
         try container.encodeIfPresent(marketplaceItemProperties, forKey: .marketplaceItemProperties)

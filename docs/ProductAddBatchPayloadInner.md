@@ -29,6 +29,8 @@ Name | Type | Description | Notes
 **bestOffer** | **Double** |  | [optional] 
 **quantity** | **Double** |  | [optional] 
 **manageStock** | **Bool** |  | [optional] 
+**minOrderQuantity** | **Int** |  | [optional] 
+**maxOrderQuantity** | **Int** |  | [optional] 
 **productType** | **String** |  | [optional] 
 **marketplaceItemProperties** | **AnyCodable** |  | [optional] 
 **specifics** | **AnyCodable** |  | [optional] 

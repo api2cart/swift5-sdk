@@ -30,6 +30,8 @@ Name | Type | Description | Notes
 **warehouseId** | **String** |  | [optional] 
 **quantity** | **Double** |  | [optional] 
 **manageStock** | **Bool** |  | [optional] 
+**minOrderQuantity** | **Int** |  | [optional] 
+**maxOrderQuantity** | **Int** |  | [optional] 
 **inStock** | **Bool** |  | [optional] 
 **storeId** | **String** |  | [optional] 
 **langId** | **String** |  | [optional] 

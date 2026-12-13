@@ -46,7 +46,7 @@ public struct ProductVariantAdd: Codable, JSONEncodable, Hashable {
     public var oldPrice: Double?
     /** Defines new product's cost price */
     public var costPrice: Double?
-    /** Specifies variant's model that has to be added */
+    /** Defines new product's variant special price */
     public var specialPrice: Double?
     /** Defines the date of special price creation */
     public var spriceCreate: String?
