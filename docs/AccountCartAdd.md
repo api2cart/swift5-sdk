@@ -95,6 +95,7 @@ Name | Type | Description | Notes
 **shoplineSharedSecret** | **String** | Shopline Shared Secret | [optional] 
 **shopifyAccessToken** | **String** | Access token authorizing the app to access resources on behalf of a user | [optional] 
 **shopifyClientId** | **String** | Shopify Client ID | [optional] 
+**shopifyRefreshToken** | **String** | Shopify refresh token of an expiring offline access token. API2Cart renews the token pair itself, so the pair must not be used or refreshed elsewhere once it is passed. When the app receives a new pair, pass it with account.config.update | [optional] 
 **shopifyApiKey** | **String** | Shopify API Key | [optional] 
 **shopifyApiPassword** | **String** | Shopify API Password | [optional] 
 **shopifySharedSecret** | **String** | Shared secret | [optional] 

@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**orderFulfillmentStatusList**](OrderAPI.md#orderfulfillmentstatuslist) | **GET** /order.fulfillment_status.list.json | order.fulfillment_status.list
 [**orderInfo**](OrderAPI.md#orderinfo) | **GET** /order.info.json | order.info
 [**orderInvoiceAdd**](OrderAPI.md#orderinvoiceadd) | **POST** /order.invoice.add.json | order.invoice.add
+[**orderInvoiceDelete**](OrderAPI.md#orderinvoicedelete) | **DELETE** /order.invoice.delete.json | order.invoice.delete
 [**orderInvoiceList**](OrderAPI.md#orderinvoicelist) | **GET** /order.invoice.list.json | order.invoice.list
 [**orderList**](OrderAPI.md#orderlist) | **GET** /order.list.json | order.list
 [**orderPreestimateShippingList**](OrderAPI.md#orderpreestimateshippinglist) | **POST** /order.preestimate_shipping.list.json | order.preestimate_shipping.list
@@ -513,6 +514,60 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **orderInvoiceDelete**
+```swift
+    open class func orderInvoiceDelete(id: String, orderId: String, storeId: String? = nil, completion: @escaping (_ data: AttributeValueDelete200Response?, _ error: Error?) -> Void)
+```
+
+order.invoice.delete
+
+Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import OpenAPIClient
+
+let id = "id_example" // String | Defines the invoice to delete, specified by the id order.invoice.list gives
+let orderId = "orderId_example" // String | Defines the order of the invoice
+let storeId = "storeId_example" // String | Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)
+
+// order.invoice.delete
+OrderAPI.orderInvoiceDelete(id: id, orderId: orderId, storeId: storeId) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | Defines the invoice to delete, specified by the id order.invoice.list gives | 
+ **orderId** | **String** | Defines the order of the invoice | 
+ **storeId** | **String** | Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to | [optional] 
+
+### Return type
+
+[**AttributeValueDelete200Response**](AttributeValueDelete200Response.md)
+
+### Authorization
+
+[StoreKeyAuth](../README.md#StoreKeyAuth), [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

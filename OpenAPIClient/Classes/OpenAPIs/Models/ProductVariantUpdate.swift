@@ -76,7 +76,7 @@ public struct ProductVariantUpdate: Codable, JSONEncodable, Hashable {
     public var pricesIncTax: Bool? = false
     /** Defines new product's variant price */
     public var price: Double?
-    /** Defines new product's variant special price */
+    /** Defines new product's variant special price.<br/>On Squarespace, 0 sets a sale price of 0 on a variant that is on sale and is skipped with a warning on a variant that is not on sale; null removes the special price */
     public var specialPrice: Double?
     /** Defines new product's retail price */
     public var retailPrice: Double?

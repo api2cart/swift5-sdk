@@ -57,7 +57,7 @@ public struct ProductAdd: Codable, JSONEncodable, Hashable {
     public var langId: String?
     /** Defines product's old price */
     public var oldPrice: Double?
-    /** Defines product's special price that has to be added */
+    /** Defines product's special price that has to be added.<br/>On Squarespace, 0 and a value that rounds to 0 at the precision of the store currency are skipped with a warning */
     public var specialPrice: Double?
     /** This parameter is deprecated. Please use the <strong>old_price</strong> parameter instead. */
     public var wholesalePrice: Double?

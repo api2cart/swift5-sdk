@@ -555,6 +555,65 @@ open class OrderAPI {
     }
 
     /**
+     order.invoice.delete
+     
+     - parameter id: (query) Defines the invoice to delete, specified by the id order.invoice.list gives 
+     - parameter orderId: (query) Defines the order of the invoice 
+     - parameter storeId: (query) Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)
+     - parameter apiResponseQueue: The queue on which api response is dispatched.
+     - parameter completion: completion handler to receive the data and the error objects
+     */
+    @discardableResult
+    open class func orderInvoiceDelete(id: String, orderId: String, storeId: String? = nil, apiResponseQueue: DispatchQueue = OpenAPIClientAPI.apiResponseQueue, completion: @escaping ((_ data: AttributeValueDelete200Response?, _ error: Error?) -> Void)) -> RequestTask {
+        return orderInvoiceDeleteWithRequestBuilder(id: id, orderId: orderId, storeId: storeId).execute(apiResponseQueue) { result in
+            switch result {
+            case let .success(response):
+                completion(response.body, nil)
+            case let .failure(error):
+                completion(nil, error)
+            }
+        }
+    }
+
+    /**
+     order.invoice.delete
+     - DELETE /order.invoice.delete.json
+     - Delete an invoice of the order, the one order.invoice.list gives. Only what the store itself allows to delete is deleted: what the method deletes on a platform and when the store refuses it are given in the description of the method for that platform.
+     - API Key:
+       - type: apiKey x-store-key (HEADER)
+       - name: StoreKeyAuth
+     - API Key:
+       - type: apiKey x-api-key (HEADER)
+       - name: ApiKeyAuth
+     - parameter id: (query) Defines the invoice to delete, specified by the id order.invoice.list gives 
+     - parameter orderId: (query) Defines the order of the invoice 
+     - parameter storeId: (query) Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)
+     - returns: RequestBuilder<AttributeValueDelete200Response> 
+     */
+    open class func orderInvoiceDeleteWithRequestBuilder(id: String, orderId: String, storeId: String? = nil) -> RequestBuilder<AttributeValueDelete200Response> {
+        let localVariablePath = "/order.invoice.delete.json"
+        let localVariableURLString = OpenAPIClientAPI.basePath + localVariablePath
+        let localVariableParameters: [String: Any]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "id": (wrappedValue: id.encodeToJSON(), isExplode: true),
+            "order_id": (wrappedValue: orderId.encodeToJSON(), isExplode: true),
+            "store_id": (wrappedValue: storeId?.encodeToJSON(), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: Any?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<AttributeValueDelete200Response>.Type = OpenAPIClientAPI.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true)
+    }
+
+    /**
      order.invoice.list
      
      - parameter count: (query) This parameter sets the entity amount that has to be retrieved. Max allowed count&#x3D;250 (optional, default to 10)
